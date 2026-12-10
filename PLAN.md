@@ -26,12 +26,14 @@
 ├── images/
 │   ├── production-injection/   ← 注塑车间截图
 │   ├── production-assembly/    ← 组装车间截图
+│   ├── production-semi-assembly/ ← 半成品组装流程图
 │   ├── equipment/              ← 设备维保截图
 │   ├── mold/                   ← 模具维保截图
 │   └── quality/                ← 质量检验截图
 ├── pages/
 │   ├── injection.html      ← 注塑车间操作手册
 │   ├── assembly.html       ← 组装车间操作手册
+│   ├── semi-assembly.html  ← 半成品组装操作手册
 │   ├── equipment.html      ← 设备维保操作手册
 │   ├── mold.html           ← 模具维保操作手册
 │   ├── quality.html        ← 质量检验操作手册
@@ -117,6 +119,7 @@ python3 -m http.server 8080
 |-----|--------|------|------------|
 | injection | 注塑车间操作手册 | 生产部 | 注塑车间操作手册.doc |
 | assembly | 组装车间操作手册 | 生产部 | 组装车间操作手册.doc |
+| semi-assembly | 半成品组装操作手册 | 生产部 | 【美诗儿】半成品组装作业流程明细_261010.pdf |
 | equipment | 设备维保操作手册 | 设备部 | 设备维保操作手册.doc |
 | mold | 模具维保操作手册 | 模具部 | 模具维保操作手册.doc |
 | quality | 质量检验操作手册 | 质量部 | 质量检验操作手册.doc |
