@@ -26,7 +26,6 @@
 ├── images/
 │   ├── production-injection/   ← 注塑车间截图
 │   ├── production-assembly/    ← 组装车间截图
-│   ├── production-semi-assembly/ ← 半成品组装流程图
 │   ├── equipment/              ← 设备维保截图
 │   ├── mold/                   ← 模具维保截图
 │   └── quality/                ← 质量检验截图
