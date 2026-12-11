@@ -15,7 +15,7 @@ MES 操作指导书 - 美诗儿(浙江)环境智能电器有限公司
 |------|------|---------|
 | **MES** | 注塑 / 组装 / 设备维保 / 模具维保 / 质量检验 — 5 个操作手册 | `generate.py` |
 | **APS** | 月度产能规划 + 车间排产规划 — 2 个操作手册 | `generate.py` |
-| **SOP** | MSE046–MSE071 — 26 份标准作业流程（按部门分 4 份） | `gen_sop.py` |
+| **SOP** | MSE046–MSE075 — 30 份标准作业流程（注塑新增 MSE072–MSE075） | `gen_sop.py` |
 | **培训** | ESOP 从0到1制作流程 / ESOP制作流程指南 / 制作流程说明 | 独立 HTML |
 
 **操作手册 vs SOP 的区别：**
@@ -34,7 +34,7 @@ mayshel-esop/
 ├── js/main.js              # 交互脚本（ScrollSpy + Lightbox + toggleNav）
 ├── generate.py             # 操作手册生成器（内容内置在 CONTENT 字典）
 ├── gen_sop.py              # SOP 页面生成器（读 sop_data.json）
-├── sop_data.json           # SOP 清单（26 条的编号/名称/部门/流程定义/图文件名）
+├── sop_data.json           # SOP 清单（30 条的编号/名称/部门/流程定义/图文件名）
 ├── server.py               # 本地测试 HTTP 服务器
 ├── PLAN.md / CHANGELOG.md  # 项目计划 / 变更日志
 ├── pages/
@@ -45,7 +45,7 @@ mayshel-esop/
 │   ├── quality.html        # MES - 质量检验操作手册
 │   ├── aps-monthly.html    # APS - 月度产能规划版本
 │   ├── aps-workshop.html   # APS - 车间排产规划版本
-│   └── MSE046.html … MSE071.html   # SOP - 26 份标准作业流程
+│   └── MSE046.html … MSE075.html   # SOP - 30 份标准作业流程
 ├── images/
 │   ├── production-injection/   # 注塑车间截图
 │   ├── production-assembly/    # 组装车间截图
@@ -53,9 +53,9 @@ mayshel-esop/
 │   ├── mold/                   # 模具维保截图
 │   ├── quality/                # 质量检验截图
 │   ├── aps/                    # APS 截图
-│   └── sop/                    # SOP 流程图（26 张，1500px 宽）
+│   └── sop/                    # SOP 流程图（30 张，1500px 宽）
 └── assets/
-    ├── 注塑.pdf           # SOP 合订本（A3，6 页）
+    ├── 注塑.pdf           # SOP 合订本（A3，11 页：清单+10 条流程）
     ├── 成品组装.pdf        # SOP 合订本（A3，7 页）
     ├── 半成品组装.pdf      # SOP 合订本（A3，6 页）
     └── 质检.pdf           # SOP 合订本（A3，7 页）
@@ -76,7 +76,7 @@ python generate.py
 
 ---
 
-## SOP 的维护（MSE046–MSE071）
+## SOP 的维护（MSE046–MSE075）
 
 **不要手改 `pages/MSE*.html`** —— 它们是生成物，要改源头。
 

@@ -74,7 +74,7 @@ PAGE_TMPL = """<!DOCTYPE html>
       </div>
       <footer class="page-footer">
         <p>美诗儿（浙江）环境智能电器有限公司 - MES 操作指导书</p>
-        <p class="footer-edit-hint">SOP 全本（26 份合订）见
+        <p class="footer-edit-hint">SOP 全本（{total} 份合订）见
           <a href="../assets/{pdf}">PDF</a></p>
       </footer>
     </main>
@@ -109,6 +109,7 @@ def render_page(s, sops):
         img="%s/%s" % (IMG_DIR, s["image"]),
         module_nav=sop_nav(sops, s["code"]),
         pdf=s.get('pdf', ''),
+        total=len(sops),
     )
 
 
