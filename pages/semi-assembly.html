@@ -23,7 +23,7 @@
           <div class="nav-group-body open" id="nav-mes">
             <ul>
                     <li><a href="../pages/injection.html">🏭 注塑车间操作手册</a></li>
-      <li><a href="../pages/assembly.html">🏭 组装车间操作手册</a></li>
+      <li><a href="../pages/assembly.html">🏭 成品组装操作手册</a></li>
       <li><a href="../pages/semi-assembly.html" class="active">🏭 半成品组装操作手册</a></li>
       <li><a href="../pages/equipment.html">⚙️ 设备维保操作手册</a></li>
       <li><a href="../pages/mold.html">🔧 模具维保操作手册</a></li>
@@ -52,7 +52,6 @@
                 <li><a href="#scenario">场景说明</a></li>
       <li><a href="#flowchart">流程图</a></li>
       <li><a href="#steps">操作步骤说明</a></li>
-      <li><a href="#notes">注意事项</a></li>
 
         </ul>
       </nav>
@@ -66,14 +65,14 @@
               <section class="doc-section" id="scenario">
         <h2 class="section-title">场景说明</h2>
         <div class="section-content scenario-content">
-  <p>半成品组装车间通过 MES 系统实现开批派工、物料上料、产前准备、生产报工及不良返工/报废的全流程数字化管理。MES 接收 APS 开批信息与派工底稿后自动拆批，生管员完成齐套检查和派工，系统自动向 WMS 叫料；作业员扫码上料并将物料批次与生产批、作业站绑定，完成排班与技能校验后上工点检，再执行进站/出站报工，检验单与物料消耗信息同步至 QMS、WMS。</p>
-  <p>本手册依据《半成品组装作业流程明细（261010）》，按「开批派工 → 上料 → 产前准备 → 生产报工 → 在库返工 → 报废」六大流程说明操作步骤及系统截图对照。</p>
+  <p>组装车间通过 MES 系统实现产线派工、人员上工、设备点检及进出站报工的数字化管理。班组长根据生产计划在系统中进行派工作业，将装配工单分配至对应产线；作业人员刷卡或扫码上工，完成产线点检后执行进站/出站报工。</p>
+  <p>本手册详细说明组装车间各操作环节的系统操作步骤及截图对照。</p>
 </div>
 
       </section>      <section class="doc-section" id="flowchart">
         <h2 class="section-title">流程图</h2>
         <div class="section-content flowchart-content">
-<svg class="flowchart-svg" viewBox="0 0 1248 220" xmlns="http://www.w3.org/2000/svg">
+<svg class="flowchart-svg" viewBox="0 0 836 196" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#1a73e8"/>
@@ -83,91 +82,58 @@
     </filter>
   </defs>
   <rect x="24" y="20" width="170" height="28" rx="6" fill="#1a73e8" filter="url(#shadow)"/>
-  <text x="109" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1. 开批与派工</text>
+  <text x="109" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1. 派工作业</text>
   <line x1="194" y1="34" x2="214" y2="34" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
   <rect x="32" y="58" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="109" y="71" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">1.1 接收开批信息</text>
+  <text x="109" y="71" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">1.1 进入派工作业界面</text>
   <line x1="109" y1="48" x2="109" y2="58" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
   <rect x="32" y="82" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="109" y="95" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">1.2 进入派工作业并筛选加工中心</text>
+  <text x="109" y="95" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">1.2 选择加工中心</text>
   <line x1="109" y1="78" x2="109" y2="82" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
   <rect x="32" y="106" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="109" y="119" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">1.3 齐套检查</text>
+  <text x="109" y="119" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">1.3 检查齐套</text>
   <line x1="109" y1="102" x2="109" y2="106" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
   <rect x="32" y="130" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="109" y="143" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">1.4 不齐套处理（强制派工）</text>
+  <text x="109" y="143" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">1.4 一键派工</text>
   <line x1="109" y1="126" x2="109" y2="130" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
-  <rect x="32" y="154" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="109" y="167" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">1.5 一键派工 / 手动派工</text>
-  <line x1="109" y1="150" x2="109" y2="154" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
-  <rect x="32" y="178" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="109" y="191" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">1.6 自动叫料</text>
-  <line x1="109" y1="174" x2="109" y2="178" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
   <rect x="230" y="20" width="170" height="28" rx="6" fill="#1a73e8" filter="url(#shadow)"/>
-  <text x="315" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">2. 上料作业</text>
+  <text x="315" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">2. 上工作业</text>
   <line x1="400" y1="34" x2="420" y2="34" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
   <rect x="238" y="58" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="315" y="71" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">2.1 查看物料库存与齐套</text>
+  <text x="315" y="71" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">2.1 进入产线平台</text>
   <line x1="315" y1="48" x2="315" y2="58" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
   <rect x="238" y="82" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="315" y="95" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">2.2 扫码上料</text>
+  <text x="315" y="95" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">2.2 选择报工群组</text>
   <line x1="315" y1="78" x2="315" y2="82" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
   <rect x="238" y="106" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="315" y="119" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">2.3 校验并上料</text>
+  <text x="315" y="119" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">2.3 多人报同作业站</text>
   <line x1="315" y1="102" x2="315" y2="106" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
-  <rect x="238" y="130" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="315" y="143" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">2.4 批次绑定与消耗回传</text>
-  <line x1="315" y1="126" x2="315" y2="130" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
   <rect x="436" y="20" width="170" height="28" rx="6" fill="#1a73e8" filter="url(#shadow)"/>
-  <text x="521" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3. 产前准备</text>
+  <text x="521" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3. 产线点检</text>
   <line x1="606" y1="34" x2="626" y2="34" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
   <rect x="444" y="58" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="521" y="71" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">3.1 进入作业人员工作平台</text>
+  <text x="521" y="71" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">3.1 设置设备点检表</text>
   <line x1="521" y1="48" x2="521" y2="58" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
   <rect x="444" y="82" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="521" y="95" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">3.2 上工校验（排班 + 技能）</text>
+  <text x="521" y="95" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">3.2 进入设备点检设置</text>
   <line x1="521" y1="78" x2="521" y2="82" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
   <rect x="444" y="106" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="521" y="119" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">3.3 校验不通过处理</text>
+  <text x="521" y="119" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">3.3 设置点检表与卡控</text>
   <line x1="521" y1="102" x2="521" y2="106" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
   <rect x="444" y="130" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="521" y="143" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">3.4 产线/设备点检</text>
+  <text x="521" y="143" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">3.4 点检卡控说明</text>
   <line x1="521" y1="126" x2="521" y2="130" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
+  <rect x="444" y="154" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
+  <text x="521" y="167" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">3.5 执行设备点检</text>
+  <line x1="521" y1="150" x2="521" y2="154" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
   <rect x="642" y="20" width="170" height="28" rx="6" fill="#1a73e8" filter="url(#shadow)"/>
-  <text x="727" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">4. 生产报工</text>
-  <line x1="812" y1="34" x2="832" y2="34" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <text x="727" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">4. 报工作业</text>
   <rect x="650" y="58" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
   <text x="727" y="71" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">4.1 进站报工</text>
   <line x1="727" y1="48" x2="727" y2="58" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
   <rect x="650" y="82" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
   <text x="727" y="95" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">4.2 出站报工</text>
   <line x1="727" y1="78" x2="727" y2="82" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
-  <rect x="650" y="106" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="727" y="119" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">4.3 生成后续检验单</text>
-  <line x1="727" y1="102" x2="727" y2="106" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
-  <rect x="848" y="20" width="170" height="28" rx="6" fill="#1a73e8" filter="url(#shadow)"/>
-  <text x="933" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5. 在库返工</text>
-  <line x1="1018" y1="34" x2="1038" y2="34" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <rect x="856" y="58" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="933" y="71" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">5.1 检验判定返工</text>
-  <line x1="933" y1="48" x2="933" y2="58" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
-  <rect x="856" y="82" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="933" y="95" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">5.2 WMS 移库与 ERP 开单</text>
-  <line x1="933" y1="78" x2="933" y2="82" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
-  <rect x="856" y="106" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="933" y="119" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">5.3 返工生产</text>
-  <line x1="933" y1="102" x2="933" y2="106" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
-  <rect x="1054" y="20" width="170" height="28" rx="6" fill="#1a73e8" filter="url(#shadow)"/>
-  <text x="1139" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">6. 报废处置</text>
-  <rect x="1062" y="58" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="1139" y="71" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">6.1 检验判定报废</text>
-  <line x1="1139" y1="48" x2="1139" y2="58" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
-  <rect x="1062" y="82" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="1139" y="95" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">6.2 WMS 移库与 ERP 开单</text>
-  <line x1="1139" y1="78" x2="1139" y2="82" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
-  <rect x="1062" y="106" width="155" height="20" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" filter="url(#shadow)"/>
-  <text x="1139" y="119" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="500">6.3 新一轮生产</text>
-  <line x1="1139" y1="102" x2="1139" y2="106" stroke="#1a73e8" stroke-width="1" marker-end="url(#arrowhead)"/>
 </svg>
 
 </div>
@@ -175,32 +141,34 @@
       </section>      <section class="doc-section" id="steps">
         <h2 class="section-title">操作步骤说明</h2>
         <div class="section-content steps-content">
-  <h3 class="step-group-title">1. 开批与派工</h3>
-  <div class="sub-step-header">1.1 接收开批信息</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>APS 依「哪个产品、在哪个加工中心、什么时间、需求多少数量」推送开批信息与派工底稿，MES 接收后自动拆批产生生产批。</div>
-      <div class="step-remark"><strong>备注：</strong>开批拆批由系统自动完成，无需人工操作。</div>
-    </div>
-  </div>
-  <div class="sub-step-header">1.2 进入派工作业并筛选加工中心</div>
+  <h3 class="step-group-title">1. 派工作业</h3>
+  <div class="sub-step-header">1.1 进入派工作业界面</div>
   <div class="step-pair">
     <div class="step-pair-imgs">
       <figure class="step-figure">
         <img src="../images/production-assembly/fig-01.png" alt="派工作业入口">
         <figcaption>派工作业入口</figcaption>
       </figure>
+    </div>
+    <div class="step-pair-text">
+      <div class="step-desc"><strong>作业说明：</strong>登录 MES 系统后，在功能菜单中选择【派工作业】模块，进入派工管理主界面。系统默认显示当前未派工的生产批列表。</div>
+      <div class="step-remark"><strong>备注：</strong>派工菜单权限由后端角色权限控制，如未看到派工菜单请联系管理员配置。</div>
+    </div>
+  </div>
+  <div class="sub-step-header">1.2 选择加工中心</div>
+  <div class="step-pair">
+    <div class="step-pair-imgs">
       <figure class="step-figure">
         <img src="../images/production-assembly/fig-02.png" alt="筛选加工中心">
         <figcaption>筛选加工中心</figcaption>
       </figure>
     </div>
     <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>登录 MES 后进入【派工作业】模块，筛选「半成品组装」加工中心，系统展示该中心下所有待派工的生产批；支持按工单号、料号、日期等条件快速筛选。</div>
-      <div class="step-remark"><strong>备注：</strong>加工中心在基础数据中配置，列表为空请联系后端维护。</div>
+      <div class="step-desc"><strong>作业说明：</strong>在派工界面中，筛选需要派工的加工中心（如「组装车间」），系统将展示该中心下所有待派工的生产批。支持按工单号、料号、日期等条件快速筛选。</div>
+      <div class="step-remark"><strong>备注：</strong>加工中心在系统基础数据中配置，如列表为空请联系后端维护。</div>
     </div>
   </div>
-  <div class="sub-step-header">1.3 齐套检查</div>
+  <div class="sub-step-header">1.3 检查齐套</div>
   <div class="step-pair">
     <div class="step-pair-imgs">
       <figure class="step-figure">
@@ -209,18 +177,11 @@
       </figure>
     </div>
     <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>选中生产批后点击「齐套检查」，系统自动校验物料、模具、工艺参数是否齐套；齐套通过的生产批方可派工。</div>
-      <div class="step-remark"><strong>备注：</strong>校验规则在后端「齐套参数设置」中配置。</div>
+      <div class="step-desc"><strong>作业说明：</strong>选中生产批后，点击「齐套检查」按钮，系统自动校验物料、模具、工艺参数等是否齐套。齐套通过的生产批方可进行派工。</div>
+      <div class="step-remark"><strong>备注：</strong>齐套检查的校验规则在后端「齐套参数设置」中配置。</div>
     </div>
   </div>
-  <div class="sub-step-header">1.4 不齐套处理（强制派工）</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>若物料不齐套，MES 不允许执行派工；由指定账号（区域负责人）解锁强制派工，并在系统中留痕。</div>
-      <div class="step-remark"><strong>备注：</strong>强制派工仅限授权账号操作，普通生管员无法绕过齐套校验。</div>
-    </div>
-  </div>
-  <div class="sub-step-header">1.5 一键派工 / 手动派工</div>
+  <div class="sub-step-header">1.4 一键派工</div>
   <div class="step-pair">
     <div class="step-pair-imgs">
       <figure class="step-figure">
@@ -229,47 +190,12 @@
       </figure>
     </div>
     <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>齐套通过后点击「一键派工」，系统自动将工单分配至最优机台/作业站；也可手动选择目标机台后点击「派工」。派工成功后工单状态更新为「已派工」，可进入产前准备流程执行上工、点检。</div>
-      <div class="step-remark"><strong>备注：</strong>派工至作业站后，作业站与生产批建立对应关系。</div>
+      <div class="step-desc"><strong>作业说明：</strong>齐套通过后，选中生产批点击「一键派工」，系统自动将工单分配至最优机台。也可手动选择目标机台后点击「派工」完成派工操作。派工成功后，该工单状态更新为「已派工」。</div>
+      <div class="step-remark"><strong>备注：</strong>派工后会将用模信息抛转WMS，AGV送模。</div>
     </div>
   </div>
-  <div class="sub-step-header">1.6 自动叫料</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>派工后系统自动抛转 APS 排产工单及数量所需的用料信息通知 WMS，由 WMS 备料送料。</div>
-      <div class="step-remark"><strong>备注：</strong>接口为「叫料叫模接口」，通过「任务类型—OrderType」字段区分是叫料还是叫模。</div>
-    </div>
-  </div>
-  <h3 class="step-group-title">2. 上料作业</h3>
-  <div class="sub-step-header">2.1 查看物料库存与齐套</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>上料界面展示每个物料对应的库存及是否齐套（调用 WMS 库存查询接口）；上料数量不得大于线边仓齐套数量。</div>
-      <div class="step-remark"><strong>备注：</strong>需先确认 WMS 库存查询接口正常。</div>
-    </div>
-  </div>
-  <div class="sub-step-header">2.2 扫码上料</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>扫描托盘码，系统将托盘码传给 WMS，调用 WMS 库存查询接口，返回物料批次信息与物料编号。</div>
-    </div>
-  </div>
-  <div class="sub-step-header">2.3 校验并上料</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>校验托盘中是否存在所需物料：若有，按所需数量上料；若无，系统报错「托盘无所需物料」。</div>
-      <div class="step-remark"><strong>备注：</strong>上料数量不得超过线边仓齐套数量。</div>
-    </div>
-  </div>
-  <div class="sub-step-header">2.4 批次绑定与消耗回传</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>若一个托盘有多个物料批次，系统将多个物料批次同时与生产批、作业站绑定；出站报消耗时，将绑定的物料批次回传 WMS。</div>
-      <div class="step-remark"><strong>备注：</strong>模拟阶段发现界面显示仓库库存但「是否齐套」判断有误、上料数量可大于仓库数量，需在后端修正。</div>
-    </div>
-  </div>
-  <h3 class="step-group-title">3. 产前准备</h3>
-  <div class="sub-step-header">3.1 进入作业人员工作平台</div>
+  <h3 class="step-group-title">2. 上工作业</h3>
+  <div class="sub-step-header">2.1 进入产线平台</div>
   <div class="step-pair">
     <div class="step-pair-imgs">
       <figure class="step-figure">
@@ -278,30 +204,94 @@
       </figure>
     </div>
     <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>登录后进入【作业人员工作平台】，系统显示当前登录人有权限的所有机台/产线。</div>
+      <div class="step-desc"><strong>作业说明：</strong>进入作业人员工作平台，系统显示当前登录人有权限的所有机台/产线。点击需要上工的机台旁的❤图标，将该机台加入「我的机台」列表，方便后续快速定位和操作。</div>
       <div class="step-remark"><strong>备注：</strong>如列表为空，请联系管理员配置账号的产线权限。</div>
     </div>
   </div>
-  <div class="sub-step-header">3.2 上工校验（排班 + 技能）</div>
+  <div class="sub-step-header">2.2 选择报工群组</div>
   <div class="step-pair">
     <div class="step-pair-imgs">
       <figure class="step-figure">
-        <img src="../images/production-assembly/fig-19.png" alt="选择报工群组上工">
-        <figcaption>选择报工群组上工</figcaption>
+        <img src="../images/production-assembly/fig-19.png" alt="报工群组选择">
+        <figcaption>报工群组选择</figcaption>
       </figure>
     </div>
     <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>上工后系统自动执行双重校验：① 排班校验：非排班时间不允许上工；② 技能校验：人员技能等级由钉钉设定，工序要求技能等级由 PLM 设定，非指定规定技能不允许上工。</div>
-      <div class="step-remark"><strong>备注：</strong>组装人员执行批量上工前，需提前至【报工群组作业】维护报工群组。</div>
+      <div class="step-desc"><strong>作业说明：</strong>在平台中选择【报工群组】页签，系统展示当前负责的所有机台/产线。选择目标机台确认后完成上工，平台上工图标变为绿色表示上工成功。</div>
+      <div class="step-remark"><strong>备注：</strong>报工群组需要在后端「报工群组设置」中提前维护。</div>
     </div>
   </div>
-  <div class="sub-step-header">3.3 校验不通过处理</div>
+  <div class="sub-step-header">2.3 多人报同作业站</div>
   <div class="step-pair">
+    <div class="step-pair-imgs">
+      <figure class="step-figure">
+        <img src="../images/production-assembly/fig-18.png" alt="多人上工状态">
+        <figcaption>多人上工状态</figcaption>
+      </figure>
+    </div>
     <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>排班或技能校验不通过时不允许上工，需由区域负责人确认排班/技能等级是否维护正确，修正后重新上工。</div>
+      <div class="step-desc"><strong>作业说明：</strong>当一台设备需要多人同时作业时，支持多人上工至同一作业站。第二名及以上的作业人员直接点击该机台的【上工】按钮，系统允许同站多人在线。平台上工图标变为绿色表示上工成功。</div>
+      <div class="step-remark"><strong>备注：</strong>多人报同站时，每人分别进行报工，产量分别记录。上工后方可进行报工操作，未上工不允许进站报工。</div>
     </div>
   </div>
-  <div class="sub-step-header">3.4 产线/设备点检</div>
+  <h3 class="step-group-title">3. 产线点检</h3>
+  <div class="sub-step-header">3.1 设置设备点检表</div>
+  <div class="step-pair">
+    <div class="step-pair-imgs">
+      <figure class="step-figure">
+        <img src="../images/production-assembly/dj-00.png" alt="设备点检表设置（新增/编辑点检表与明细）">
+        <figcaption>设备点检表设置（新增/编辑点检表与明细）</figcaption>
+      </figure>
+    </div>
+    <div class="step-pair-text">
+      <div class="step-desc"><strong>作业说明：</strong>在【设备点检表设置】作业中新增或编辑点检表：点【添加】新建点检表（填写点检表编号、点检表名称），再在下方「设备点检表明细」中点【添加】逐条维护检查项目（检查项次、检查项目、检查方法、检查标准、是否上传文件、最小值/最大值、点检时下询等）。也可点【编辑】修改现有内容、点【删除】移除，或通过【导入】用模板批量导入。</div>
+      <div class="step-remark"><strong>备注：</strong>点检表可被多台设备共用。维护完成后需【签核】才会生效。</div>
+    </div>
+  </div>
+  <div class="sub-step-header">3.2 进入设备点检设置</div>
+  <div class="step-pair">
+    <div class="step-pair-imgs">
+      <figure class="step-figure">
+        <img src="../images/production-assembly/dj-01.png" alt="设备基础资料 → 设备点检设置入口">
+        <figcaption>设备基础资料 → 设备点检设置入口</figcaption>
+      </figure>
+    </div>
+    <div class="step-pair-text">
+      <div class="step-desc"><strong>作业说明：</strong>进入【设备基础数据】作业，选中需要设置点检的设备，点击上方【设备点检设置】按钮，弹出「设备基础数据 / 设备点检设置」界面。</div>
+      <div class="step-remark"><strong>备注：</strong>该按钮在设备基础数据列表的工具条上，需先选中一台设备。</div>
+    </div>
+  </div>
+  <div class="sub-step-header">3.3 设置点检表与卡控</div>
+  <div class="step-pair">
+    <div class="step-pair-imgs">
+      <figure class="step-figure">
+        <img src="../images/production-assembly/dj-02.png" alt="设备点检设置作业（选择点检表与卡控）">
+        <figcaption>设备点检设置作业（选择点检表与卡控）</figcaption>
+      </figure>
+    </div>
+    <div class="step-pair-text">
+      <div class="step-desc"><strong>作业说明：</strong>在「设备点检设置」界面点【添加】新增一条：选择设备编号、点检频率（如「日」）、点检表编号（如 002），并设置「点检管控」（不检验 / 仅警告 / 需检验 / 需检验通过），选择是否启用，最后点【确认】保存。</div>
+      <div class="step-remark"><strong>备注：</strong>同一台设备可设置多条点检设置（不同频率/点检表）。</div>
+    </div>
+  </div>
+  <div class="sub-step-header">3.4 点检卡控说明</div>
+  <div class="step-pair">
+    <div class="step-pair-imgs">
+      <figure class="step-figure">
+        <img src="../images/production-assembly/dj-03.png" alt="点检管控选项说明">
+        <figcaption>点检管控选项说明</figcaption>
+      </figure>
+    </div>
+    <div class="step-pair-text">
+      <div class="step-desc"><strong>作业说明：</strong>「点检管控」四个选项的含义：
+· 不检验：可不进行设备点检；
+· 仅警告：不执行设备点检，进站时弹窗提示，不卡控进站；
+· 需检验：需执行设备点检才能进站，不卡控点检项是否合格；
+· 需检验通过：需执行设备点检，且检验项全部合格才能进站。</div>
+      <div class="step-remark"><strong>备注：</strong>按现场管理要求选择；一般产线建议用「需检验通过」。</div>
+    </div>
+  </div>
+  <div class="sub-step-header">3.5 执行设备点检</div>
   <div class="step-pair">
     <div class="step-pair-imgs">
       <figure class="step-figure">
@@ -314,11 +304,11 @@
       </figure>
     </div>
     <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>开始生产前执行产线点检，系统按设备类型自动带出对应点检项目，逐一填写点检值后确定。</div>
-      <div class="step-remark"><strong>备注：</strong>可设置点检必须通过才允许进站报工；点检未完成或结果为 NG 时不允许进站报工（取决于后端参数设置）。</div>
+      <div class="step-desc"><strong>作业说明：</strong>在作业区工作平台选择已上工的机台，点击【点检】按钮。系统弹出点检窗体，按设备类型自动带出对应点检项目（如温度、压力、安全装置等），逐一填写点检值后点击确定完成点检。</div>
+      <div class="step-remark"><strong>备注：</strong>可设置点检必须通过才允许进站报工。点检项目在后端「设备点检标准」中配置。点检未完成或点检结果为 NG 时，不允许进站报工（取决于后端参数设置）。</div>
     </div>
   </div>
-  <h3 class="step-group-title">4. 生产报工</h3>
+  <h3 class="step-group-title">4. 报工作业</h3>
   <div class="sub-step-header">4.1 进站报工</div>
   <div class="step-pair">
     <div class="step-pair-imgs">
@@ -332,84 +322,26 @@
       </figure>
     </div>
     <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>在作业平台选择对应产线点击【进站报工】，填入本次进站生产数量后确认；进站后系统生成第一张检验单。</div>
+      <div class="step-desc"><strong>作业说明：</strong>点检完成后，在作业平台选择对应产线/设备，点击【进站报工】。进入报工界面后，填入本次进站的生产数量，确认后完成进站报工。进站后该工单状态变为「生产中」。</div>
     </div>
   </div>
   <div class="sub-step-header">4.2 出站报工</div>
   <div class="step-pair">
     <div class="step-pair-imgs">
       <figure class="step-figure">
-        <img src="../images/production-assembly/fig-11.png" alt="出站报工">
-        <figcaption>出站报工</figcaption>
+        <img src="../images/production-assembly/fig-21.png" alt="选择出站设备/产线并点击出站报工">
+        <figcaption>选择出站设备/产线并点击出站报工</figcaption>
+      </figure>
+      <figure class="step-figure">
+        <img src="../images/production-assembly/fig-20.png" alt="确认本次出站数量">
+        <figcaption>确认本次出站数量</figcaption>
       </figure>
     </div>
     <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>依装载数手动出站；有多道工序的需要依次出站。出站后将报工信息和物料消耗信息传给 WMS。</div>
-      <div class="step-remark"><strong>备注：</strong>自动出站需集成电机组装数采，个案尚未实施，当前均按装载数手动出站。</div>
+      <div class="step-desc"><strong>作业说明：</strong>手动出站报工。若有多道工序，则多次进行手动进出站。</div>
+      <div class="step-remark"><strong>备注：</strong>出站数量达到产品对应的检验数后，会生成下一张检验单。</div>
     </div>
   </div>
-  <div class="sub-step-header">4.3 生成后续检验单</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>出站数量达到检验单数量后生成第二张检验单，依次类推。</div>
-      <div class="step-remark"><strong>备注：</strong>检验单由进站/出站自动生成，检验判定详见《质量检验操作手册》。</div>
-    </div>
-  </div>
-  <h3 class="step-group-title">5. 在库返工</h3>
-  <div class="sub-step-header">5.1 检验判定返工</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>质检依据生成的检验单执行检验并判定；判定为「返工」的，MES 将检验结果（含检验单号）抛转 WMS。</div>
-      <div class="step-remark"><strong>备注：</strong>检验操作见《质量检验操作手册》。</div>
-    </div>
-  </div>
-  <div class="sub-step-header">5.2 WMS 移库与 ERP 开单</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>WMS 依检验结果将产品从原库位拉至返工区；由 ERP 开立返工工单，工单下发给 APS 排产；APS 排产完成后补发生产批给 MES，MES 补工艺路线。</div>
-      <div class="step-remark"><strong>备注：</strong>返工工单由生管员在 ERP 开立。</div>
-    </div>
-  </div>
-  <div class="sub-step-header">5.3 返工生产</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>MES 依 APS 补发的生产批执行新一轮生产与报工，工单完成后成品重新入库。</div>
-      <div class="step-remark"><strong>备注：</strong>返工生产同样需完成上工、点检、进站/出站报工。</div>
-    </div>
-  </div>
-  <h3 class="step-group-title">6. 报废处置</h3>
-  <div class="sub-step-header">6.1 检验判定报废</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>质检依据检验单执行检验并判定；判定为「报废」的，MES 将检验结果（含检验单号）抛转 WMS。</div>
-    </div>
-  </div>
-  <div class="sub-step-header">6.2 WMS 移库与 ERP 开单</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>WMS 依检验结果将产品拉至报废仓；由 ERP 开立新工单（或生成报废单），工单下发给 APS 排产，APS 排产完成后补发生产批给 MES。</div>
-      <div class="step-remark"><strong>备注：</strong>报废仓由仓库负责移库管理。</div>
-    </div>
-  </div>
-  <div class="sub-step-header">6.3 新一轮生产</div>
-  <div class="step-pair">
-    <div class="step-pair-text">
-      <div class="step-desc"><strong>作业说明：</strong>MES 依新工单执行新一轮生产与报工。</div>
-    </div>
-  </div>
-</div>
-
-      </section>      <section class="doc-section" id="notes">
-        <h2 class="section-title">注意事项</h2>
-        <div class="section-content notes-content">
-  <ul>
-    <li>半成品组装与成品组装的主要差异：需执行上料扫码与物料批次绑定、上工需校验排班与技能、出站按装载数手动执行（自动出站尚未实施）。</li>
-    <li>上料数量不得大于线边仓齐套数量；若托盘无所需物料，系统将报错。</li>
-    <li>派工不齐套时，仅指定授权账号可执行强制派工，且系统留痕。</li>
-    <li>出站报工后，MES 将报工信息与物料消耗信息回传 WMS。</li>
-    <li>检验单由进站/出站自动生成，检验判定及异常处置详见《质量检验操作手册》。</li>
-    <li>操作截图复用 images/production-assembly/ 目录（与成品组装操作手册共用）；无对应实操截图的步骤暂不配图。</li>
-  </ul>
 </div>
 
       </section>

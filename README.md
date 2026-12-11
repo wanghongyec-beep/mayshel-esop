@@ -39,7 +39,7 @@ mayshel-esop/
 ├── PLAN.md / CHANGELOG.md  # 项目计划 / 变更日志
 ├── pages/
 │   ├── injection.html      # MES - 注塑车间操作手册
-│   ├── assembly.html       # MES - 组装车间操作手册
+│   ├── assembly.html       # MES - 成品组装操作手册
 │   ├── equipment.html      # MES - 设备维保操作手册
 │   ├── mold.html           # MES - 模具维保操作手册
 │   ├── quality.html        # MES - 质量检验操作手册
